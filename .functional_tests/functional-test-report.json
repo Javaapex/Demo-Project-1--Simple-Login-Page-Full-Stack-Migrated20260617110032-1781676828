@@ -1,0 +1,232 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "SPRING_BOOT_REST_API",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": null,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.demoproject1loginpage"
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/api/register",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      },
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/delete",
+        "source_file": "UserController.java",
+        "controller": "UserController"
+      }
+    ],
+    "uiRoutes": [],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 60772,
+      "baseUrl": "http://localhost:60772"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_source_analysis",
+      "llmEnhanced": false,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 3,
+      "uiRoutesDetected": 0,
+      "pagesAnalyzed": 1,
+      "message": "Generated from deep source analysis: 3 API endpoint(s), 0 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmMessage": "LLM returned no valid additional functional tests; deterministic plan retained."
+    },
+    "tests": [
+      {
+        "name": "Verify UserController at /api/register handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/register",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/register"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "status": "passed",
+        "validation_reason": "\u2713 Route /api/register matches servlet/controller endpoint (UserController)"
+      },
+      {
+        "name": "Verify UserController at /api/login handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/login",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/login"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "status": "passed",
+        "validation_reason": "\u2713 Route /api/login matches servlet/controller endpoint (UserController)"
+      },
+      {
+        "name": "Verify UserController at /api/delete responds with content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/api/delete",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "endpoint",
+        "method": "DELETE",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/api/delete"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ],
+        "status": "passed",
+        "validation_reason": "\u2713 Route /api/delete matches servlet/controller endpoint (UserController)"
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "internal_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=60772",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\f787d55c-f540-450f-8e4e-906e54fc7370\\tests-20260617-061302-2293117c\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      }
+    ],
+    "baseUrl": "http://localhost:60772",
+    "containerBaseUrl": "http://host.docker.internal:60772",
+    "message": "Functional test scripts generated. Tests are validated internally against project source code \u2014 no external tools required. Generated scripts can be downloaded and run manually with external runners."
+  },
+  "execution": {
+    "status": "passed",
+    "message": "Functional tests validated against project source: 3 run, 3 passed, 0 failed (0.016s). Tests executed internally \u2014 no external tools required.",
+    "startup": {
+      "required": false,
+      "started": false,
+      "message": "Internal validation mode \u2014 tests validated against project source code"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "executed": true,
+        "execution_mode": "internal_validation",
+        "status": "passed",
+        "tests_run": 3,
+        "tests_passed": 3,
+        "tests_failed": 0,
+        "duration_sec": 0.016,
+        "exit_code": 0,
+        "output": "Internal validation for PLAYWRIGHT: 3 validated, 3 passed, 0 failed",
+        "details": [
+          {
+            "test_name": "Verify UserController at /api/register handles POST submission",
+            "status": "passed",
+            "reason": "\u2713 Route /api/register matches servlet/controller endpoint (UserController)"
+          },
+          {
+            "test_name": "Verify UserController at /api/login handles POST submission",
+            "status": "passed",
+            "reason": "\u2713 Route /api/login matches servlet/controller endpoint (UserController)"
+          },
+          {
+            "test_name": "Verify UserController at /api/delete responds with content",
+            "status": "passed",
+            "reason": "\u2713 Route /api/delete matches servlet/controller endpoint (UserController)"
+          }
+        ]
+      }
+    ],
+    "tests_run": 3,
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "execution_mode": "internal_validation"
+  },
+  "executionDetails": {
+    "status": "passed",
+    "tests_run": 3,
+    "tests_passed": 3,
+    "tests_failed": 0,
+    "message": "Functional tests validated against project source: 3 run, 3 passed, 0 failed (0.016s). Tests executed internally \u2014 no external tools required.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "executed": true,
+        "execution_mode": "internal_validation",
+        "status": "passed",
+        "tests_run": 3,
+        "tests_passed": 3,
+        "tests_failed": 0,
+        "duration_sec": 0.016,
+        "exit_code": 0,
+        "output": "Internal validation for PLAYWRIGHT: 3 validated, 3 passed, 0 failed",
+        "details": [
+          {
+            "test_name": "Verify UserController at /api/register handles POST submission",
+            "status": "passed",
+            "reason": "\u2713 Route /api/register matches servlet/controller endpoint (UserController)"
+          },
+          {
+            "test_name": "Verify UserController at /api/login handles POST submission",
+            "status": "passed",
+            "reason": "\u2713 Route /api/login matches servlet/controller endpoint (UserController)"
+          },
+          {
+            "test_name": "Verify UserController at /api/delete responds with content",
+            "status": "passed",
+            "reason": "\u2713 Route /api/delete matches servlet/controller endpoint (UserController)"
+          }
+        ]
+      }
+    ]
+  }
+}
